@@ -6,7 +6,7 @@ not an assertion that Reddit has approved the use or that collection has begun.
 ## Data flow
 
 1. After approval, one OAuth client would issue bounded `GET` requests for new
-   posts and comments in the four named communities.
+   posts and comments in the seven named communities.
 2. Response bytes, decoded fields, text, and author names would exist briefly in
    process memory.
 3. Local code would resolve allowlisted ticker symbols and create keyed

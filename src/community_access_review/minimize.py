@@ -317,5 +317,5 @@ def _symbols(values: frozenset[str]) -> frozenset[str]:
 
 
 def _keyed_digest(key: bytes, *, purpose: str, value: str) -> str:
-    message = f"community-attention-review:{purpose}\0{value}".encode()
+    message = f"market-attention-research:{purpose}\0{value}".encode()
     return hmac.new(key, message, hashlib.sha256).hexdigest()

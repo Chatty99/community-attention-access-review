@@ -101,6 +101,17 @@ class RedditOAuthTransportTests(unittest.TestCase):
         self.assertEqual([request.method for request in http.requests], ["POST", "GET", "GET"])
         self.assertTrue(http.requests[-1].url.startswith(f"{API_ORIGIN}/r/investing/comments?"))
 
+    def test_allowlisted_underscore_and_digit_names_build_exact_paths(self) -> None:
+        transport, http = _transport(
+            [_token_response(), _listing_response(), _listing_response()]
+        )
+        transport.read_listing(subreddit="stocks_picks", stream="posts")
+        transport.read_listing(subreddit="theraceto10million", stream="comments")
+        self.assertEqual(
+            [urllib.parse.urlparse(request.url).path for request in http.requests[1:]],
+            ["/r/stocks_picks/new", "/r/theraceto10million/comments"],
+        )
+
     def test_scope_and_cursor_are_validated_before_network_access(self) -> None:
         transport, http = _transport([])
         with self.assertRaisesRegex(PolicyError, "subreddit_not_allowlisted"):
@@ -191,19 +202,19 @@ class RedditOAuthTransportTests(unittest.TestCase):
             OAuthCredentials(
                 client_id="client\r\ninjected",
                 client_secret="s" * 32,
-                user_agent="community-attention-review/0.1",
+                user_agent="market-attention-research/0.2",
             )
         with self.assertRaisesRegex(ValueError, "client_secret_contains_control_character"):
             OAuthCredentials(
                 client_id="c" * 16,
                 client_secret="secret\x00value",
-                user_agent="community-attention-review/0.1",
+                user_agent="market-attention-research/0.2",
             )
         with self.assertRaisesRegex(ValueError, "user_agent_contains_control_character"):
             OAuthCredentials(
                 client_id="c" * 16,
                 client_secret="s" * 32,
-                user_agent="community-attention-review/0.1\tinvalid",
+                user_agent="market-attention-research/0.2\tinvalid",
             )
 
     def test_token_control_characters_stop_before_authorization_forwarding(self) -> None:
@@ -247,7 +258,7 @@ def _credentials() -> OAuthCredentials:
     return OAuthCredentials(
         client_id="c" * 16,
         client_secret="s" * 32,
-        user_agent="community-attention-review/0.1 by synthetic-reviewer",
+        user_agent="market-attention-research/0.2 by synthetic-reviewer",
     )
 
 

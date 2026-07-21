@@ -27,9 +27,20 @@ class SourcePolicyTests(unittest.TestCase):
         policy = SourcePolicy()
         self.assertEqual(
             APPROVED_SUBREDDITS,
-            ("investing", "stocks", "stockmarket", "wallstreetbets"),
+            (
+                "investing",
+                "stocks",
+                "stocks_picks",
+                "stockmarket",
+                "theraceto10million",
+                "theraceto1million",
+                "wallstreetbets",
+            ),
         )
         self.assertEqual(policy.subreddit(" StockMarket "), "stockmarket")
+        self.assertEqual(policy.subreddit(" Stocks_Picks "), "stocks_picks")
+        self.assertEqual(policy.subreddit(" TheRaceTo10Million "), "theraceto10million")
+        self.assertEqual(policy.subreddit(" TheRaceTo1Million "), "theraceto1million")
         self.assertEqual(policy.stream("posts"), "posts")
         self.assertEqual(policy.stream("comments"), "comments")
         with self.assertRaisesRegex(PolicyError, "subreddit_not_allowlisted"):
@@ -167,7 +178,7 @@ def _valid_environment() -> dict[str, str]:
         "REDDIT_APPROVAL_REFERENCE": "synthetic-review-reference",
         "REDDIT_CLIENT_ID": "c" * 16,
         "REDDIT_CLIENT_SECRET": "s" * 32,
-        "REDDIT_USER_AGENT": "community-attention-review/0.1 by synthetic-reviewer",
+        "REDDIT_USER_AGENT": "market-attention-research/0.2 by synthetic-reviewer",
         "REDDIT_AUTHOR_HMAC_KEY_HEX": "ab" * 32,
     }
 

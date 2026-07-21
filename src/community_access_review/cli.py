@@ -66,7 +66,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="community-attention-review",
+        prog="market-attention-research",
         description="Proposed read-only collector prepared for Reddit review.",
     )
     commands = parser.add_subparsers(dest="command", required=True)

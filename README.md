@@ -1,4 +1,4 @@
-# Community attention access review
+# Market attention research
 
 This repository contains an inactive prototype of the Reddit-facing collector
 for a private, single-user investment-analysis project. It is prepared so Reddit
@@ -14,12 +14,24 @@ approval.
 ## Requested use
 
 If Reddit approves the request, the prototype would read new posts and comments
-from four public finance communities:
+from seven public investing communities:
 
 - `r/wallstreetbets`
 - `r/stocks`
 - `r/investing`
 - `r/StockMarket`
+- `r/TheRaceTo10Million`
+- `r/Stocks_Picks`
+- `r/TheRaceTo1Million`
+
+Requested collection access does not give every mention positive trading
+meaning. In the proposed downstream research, `r/TheRaceTo1Million` and
+`r/TheRaceTo10Million` would begin as secondary sources, while
+`r/Stocks_Picks` would begin as manipulation-watch evidence with zero positive
+downstream trading weight. None of those three sources could independently
+qualify a candidate.
+That downstream weighting and gating is not implemented in this repository and
+would be frozen separately before research begins.
 
 The prototype currently implements an application-only `client_credentials`
 token exchange. Reddit content operations are limited to `GET` requests for the
@@ -63,7 +75,7 @@ approval has been granted.
   replaced. An accepted non-stale deletion marker removes that row and creates a
   terminal content-free tombstone; a stale tombstone cannot purge newer state.
   This is not a claim of complete deletion discovery.
-- Stale observations cannot overwrite newer state. All eight bounded source
+- Stale observations cannot overwrite newer state. All fourteen bounded source
   responses are minimized before one atomic database batch, so a failed source
   run does not leave a partially stored run.
 - Persistent SQLite stores fail closed unless `secure_delete=ON` is effective
@@ -125,7 +137,7 @@ Use remains subject to Reddit's approval and applicable terms, including the
 [Data API Terms](https://redditinc.com/policies/data-api-terms).
 
 This project is not sponsored, endorsed, or approved by Reddit. Its neutral app
-name is “Community attention review.” Reddit is referenced only to identify the
+name is “Market attention research.” Reddit is referenced only to identify the
 platform for which access is requested. The MIT license covers original code in
 this repository only; it grants no rights to Reddit content, APIs, data, or
 trademarks, or to any broker or market-data service.

@@ -11,7 +11,10 @@ type Stream = Literal["posts", "comments"]
 APPROVED_SUBREDDITS: Final[tuple[str, ...]] = (
     "investing",
     "stocks",
+    "stocks_picks",
     "stockmarket",
+    "theraceto10million",
+    "theraceto1million",
     "wallstreetbets",
 )
 ALLOWED_STREAMS: Final[frozenset[str]] = frozenset({"posts", "comments"})

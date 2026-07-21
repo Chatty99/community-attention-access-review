@@ -3,8 +3,8 @@ requires = ["setuptools>=77,<84"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "community-attention-access-review"
-version = "0.1.0"
+name = "market-attention-research"
+version = "0.2.0"
 description = "Proposed community collector with GET-only content operations"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = []
 
 [project.scripts]
-community-attention-review = "community_access_review.cli:main"
+market-attention-research = "community_access_review.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

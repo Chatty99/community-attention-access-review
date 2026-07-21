@@ -17,6 +17,18 @@ class CliTests(unittest.TestCase):
         document = json.loads(output.getvalue())
         self.assertEqual(document["status"], "inactive_pending_written_approval")
         self.assertFalse(document["live_enabled_by_default"])
+        self.assertEqual(
+            document["allowed_subreddits"],
+            [
+                "investing",
+                "stocks",
+                "stocks_picks",
+                "stockmarket",
+                "theraceto10million",
+                "theraceto1million",
+                "wallstreetbets",
+            ],
+        )
         self.assertFalse(document["scheduler_included"])
         self.assertFalse(document["broker_integration_included"])
 

@@ -60,7 +60,7 @@ class CollectorTests(unittest.TestCase):
             for stream in ("posts", "comments")
         ]
         self.assertEqual(transport.requests, expected)
-        self.assertEqual(summary.request_count, 8)
+        self.assertEqual(summary.request_count, 14)
         self.assertEqual(summary.observation_count, 0)
         self.assertEqual(summary.tombstone_count, 0)
         self.assertEqual(summary.applied_observation_count, 0)
